@@ -1,0 +1,100 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}{{ product.name }} | KeyPuda{% endblock %}
+{% block desc %}{{ product.tagline }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/product.css' %}" />{% endblock %}
+
+{% block content %}
+  <!-- 상세 히어로 -->
+  <section class="pdp-hero">
+    <div class="container pdp-hero__inner">
+      <div class="pdp-gallery">
+        <img src="{% static product.image_path %}" alt="{{ product.name }}" class="media media--square" style="aspect-ratio: 16 / 9;" />
+      </div>
+      <div class="pdp-info">
+        <span class="eyebrow">{% if product.is_prototype %}시제품 (출시 예정){% else %}KeyPuda 입문 라인{% endif %}</span>
+        <h1>{{ product.name }}</h1>
+        <p class="pdp-tagline">{{ product.tagline }}</p>
+        {% if product.is_prototype %}
+          <p class="pdp-tagline" style="border:1px dashed var(--line); padding:12px 16px; border-radius:10px; margin-bottom:22px;">아직 출시 전인 시제품입니다. 사양은 개발 과정에서 달라질 수 있어요.</p>
+        {% else %}
+          <div class="pdp-price">{{ product.price|intcomma }}<span>원</span></div>
+        {% endif %}
+        <ul class="pdp-points">
+          <li>0.1mm 단위로 내 손에 맞추는 키압 조절</li>
+          <li>자석 감지로 빠르고 정확한 입력</li>
+          <li>무접점이라 오래 써도 그대로인 내구성</li>
+        </ul>
+        {% if product.is_prototype %}
+          <a href="{% url 'home' %}#contact" class="btn btn--primary btn--full">출시 소식 받기</a>
+        {% else %}
+          <a href="{% url 'home' %}#contact" class="btn btn--primary btn--full">구매 문의하기</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 기능 1 -->
+  <section class="pdp-block">
+    <div class="container pdp-feature">
+      <div class="pdp-feature__text">
+        <span class="eyebrow">FEATURE 01</span>
+        <h2>키 눌림 깊이를, 0.1mm 단위로.</h2>
+        <p>살짝만 닿아도 입력되게, 또는 꾹 눌러야 입력되게. 게임할 땐 예민하게, 문서 작업할 땐 안정적으로. 같은 키보드인데 상황마다 다르게 쓸 수 있습니다. 전용 소프트웨어에서 슬라이더만 움직이면 끝이에요.</p>
+      </div>
+      <div class="pdp-feature__visual" style="overflow:hidden;"><img src="{% static 'assets/feature-adjust.jpg' %}" alt="입력 지점 조절 화면" style="width:100%; height:100%; object-fit:cover;" /></div>
+    </div>
+  </section>
+
+  <!-- 기능 2 -->
+  <section class="pdp-block pdp-block--alt">
+    <div class="container pdp-feature pdp-feature--rev">
+      <div class="pdp-feature__text">
+        <span class="eyebrow">FEATURE 02</span>
+        <h2>생각하는 순간, 입력됩니다.</h2>
+        <p>물리적 접점 없이 자석으로 입력을 감지해 일반 스위치보다 훨씬 빠릅니다. 빠른 연타, 즉각적인 반응이 필요한 순간에 차이가 분명합니다. 한 번 익숙해지면 예전 키보드로는 못 돌아가요.</p>
+      </div>
+      <div class="pdp-feature__visual"><span>반응 비교 이미지</span></div>
+    </div>
+  </section>
+
+  <!-- 스펙 (DB 값) -->
+  <section class="pdp-block">
+    <div class="container">
+      <div class="section__head"><span class="eyebrow">SPEC</span><h2>제품 사양</h2></div>
+      <ul class="spec spec--wide">
+        <li><span>스위치</span><strong>{{ product.switch_type }}</strong></li>
+        <li><span>키압 조절 범위</span><strong>{{ product.actuation }}</strong></li>
+        <li><span>배열</span><strong>{{ product.layout }}</strong></li>
+        <li><span>연결 방식</span><strong>{{ product.connection }}</strong></li>
+        <li><span>폴링레이트</span><strong>{{ product.polling_rate }}</strong></li>
+        <li><span>호환 OS</span><strong>{{ product.os_support }}</strong></li>
+        <li><span>보증</span><strong>{{ product.warranty }}</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 스위치와 디테일 (제품 설명) -->
+  {% if product.description %}
+  <section class="pdp-block pdp-block--alt">
+    <div class="container">
+      <div class="section__head"><span class="eyebrow">DETAIL</span><h2>스위치와 디테일</h2></div>
+      <p style="white-space: pre-line; color: var(--muted); font-size: 16px; max-width: 760px; line-height: 1.9;">{{ product.description }}</p>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 하단 CTA -->
+  <section class="pdp-cta">
+    <div class="container">
+      <h2>처음이라도 괜찮아요.</h2>
+      <p>어떤 모델이 맞을지 모르겠다면, 3가지만 골라보세요.</p>
+      <div class="pdp-cta__btns">
+        <a href="{% url 'home' %}#finder" class="btn btn--ghost btn--light">내게 맞는 키보드 찾기</a>
+        <a href="{% url 'home' %}#contact" class="btn btn--primary">구매 문의하기</a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

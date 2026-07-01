@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}KeyPuda | 자석축 키보드, 이제 쉽게 시작하세요{% endblock %}</title>
+  <meta name="description" content="{% block desc %}자석축 키보드가 처음이라도 괜찮아요. KeyPuda가 골라주고 알려드립니다.{% endblock %}" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  {% block extra_css %}{% endblock %}
+
+  <script>
+    // Meta 픽셀 자리 (운영 시 실제 코드로 교체). 데모는 콘솔 로그.
+    window.fbq = window.fbq || function () { console.log('[Meta Pixel]', arguments); };
+    window.fbq('track', 'PageView');
+  </script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="{% url 'home' %}#top" class="brand">Key<span>Puda</span></a>
+      <nav class="nav__links" id="navLinks">
+        <a href="{% url 'home' %}#why">자석축이란</a>
+        <a href="{% url 'home' %}#finder">키보드 찾기</a>
+        <a href="{% url 'home' %}#product">제품</a>
+        <a href="{% url 'home' %}#story">브랜드</a>
+        <a href="{% url 'home' %}#contact" class="nav__cta">문의하기</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="brand">Key<span>Puda</span></span>
+      <p>자석축 키보드, 이제 쉽게 시작하세요.</p>
+      <small>© 2026 KeyPuda. 포트폴리오용 가상 브랜드입니다.</small>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/script.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

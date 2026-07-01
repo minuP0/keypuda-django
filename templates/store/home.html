@@ -1,0 +1,161 @@
+{% extends "store/base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block content %}
+  <!-- 히어로 -->
+  <section class="hero" id="top">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <span class="eyebrow">자석축(홀이펙트) 키보드 입문 가이드</span>
+        <h1>자석축 키보드,<br />이제 쉽게 시작하세요.</h1>
+        <p>좋다는 건 알지만, 막상 고르려니 용어도 종류도 끝이 없죠. <br /> 그 복잡한 길을 KeyPuda가 먼저 정리해 두었습니다.</p>
+        <div class="hero__actions">
+          <a href="#finder" class="btn btn--primary">내게 맞는 키보드 찾기</a>
+          <a href="#why" class="btn btn--ghost">자석축이 뭔가요?</a>
+        </div>
+        <ul class="hero__stats">
+          <li><strong>0.1mm</strong><span>단위 키압 조절</span></li>
+          <li><strong>1ms</strong><span>수준의 빠른 반응</span></li>
+          <li><strong>1억 회</strong><span>무접점 내구성</span></li>
+        </ul>
+      </div>
+      <div class="hero__visual">
+        <img src="{% static 'assets/hero.jpg' %}" alt="KeyPuda 자석축 키보드" class="media" style="aspect-ratio: 16 / 9;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 자석축이란 -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">왜 자석축일까</span>
+        <h2>일반 키보드랑 뭐가 다를까요?</h2>
+        <p>딱 세 가지만 알면 충분합니다. 어려운 용어는 몰라도 괜찮아요.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 10l7-7 7 7"/></svg></div>
+          <h3>키 눌림을 내 손에 맞춰</h3>
+          <p>키가 눌리는 깊이를 0.1mm 단위로 맞춥니다. 살짝 스쳐도 입력되게, 또는 꾹 눌러야 입력되게. 게임할 땐 예민하게, 일할 땐 안정적으로 바꿔 쓰세요.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3>눈 깜짝할 빠른 반응</h3>
+          <p>물리적 접점 대신 자석으로 감지해 입력이 훨씬 빠릅니다. 빠른 연타와 즉각적인 반응이 필요한 순간, 그 차이가 분명하게 느껴집니다.</p>
+        </article>
+        <article class="card">
+          <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>닳지 않는 무접점 내구성</h3>
+          <p>닿아서 닳는 부품이 없어 마모가 거의 없습니다. 오래 써도 처음의 키감 그대로. 한 번 제대로 고르면 오래 함께합니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 키보드 찾기 -->
+  <section class="section section--alt" id="finder">
+    <div class="container">
+      <div class="section__head">
+        <span class="eyebrow">처음이신가요?</span>
+        <h2>3가지만 고르면, <br /> 딱 맞는 모델을 알려드릴게요.</h2>
+        <p>몇 달씩 검색하며 헤맬 필요 없습니다. 가볍게 세 번만 골라보세요.</p>
+      </div>
+      <div class="finder" id="finderTool">
+        <div class="finder__step" data-step="1">
+          <p class="finder__q">1. 주로 어디에 쓰실 건가요?</p>
+          <div class="finder__opts">
+            <button class="chip" data-key="use" data-val="game">게이밍</button>
+            <button class="chip" data-key="use" data-val="work">업무, 문서</button>
+            <button class="chip" data-key="use" data-val="both">둘 다 골고루</button>
+          </div>
+        </div>
+        <div class="finder__step" data-step="2">
+          <p class="finder__q">2. 소리는 어떤 게 좋으세요?</p>
+          <div class="finder__opts">
+            <button class="chip" data-key="noise" data-val="quiet">최대한 조용하게</button>
+            <button class="chip" data-key="noise" data-val="any">상관없어요</button>
+          </div>
+        </div>
+        <div class="finder__step" data-step="3">
+          <p class="finder__q">3. 키감은 어떤 쪽이 좋으세요?</p>
+          <div class="finder__opts">
+            <button class="chip" data-key="feel" data-val="light">가볍고 빠른</button>
+            <button class="chip" data-key="feel" data-val="heavy">묵직하고 안정적인</button>
+          </div>
+        </div>
+        <div class="finder__result" id="finderResult" hidden>
+          <span class="eyebrow">추천 모델</span>
+          <h3 id="resultName"></h3>
+          <p id="resultDesc"></p>
+          <a href="#product" id="resultLink" class="btn btn--primary">이 모델 자세히 보기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 대표 제품 (DB의 메인 노출 제품) -->
+  {% if featured %}
+  <section class="section" id="product">
+    <div class="container product">
+      <div class="product__visual">
+        <img src="{% static featured.image_path %}" alt="{{ featured.name }}" class="media media--square" style="aspect-ratio: 16 / 9;" />
+      </div>
+      <div class="product__info">
+        <span class="eyebrow">대표 모델 (현재 사용 중)</span>
+        <h2>{{ featured.name }}</h2>
+        <p class="product__tagline">{{ featured.tagline }}</p>
+        <ul class="spec">
+          <li><span>스위치</span><strong>{{ featured.switch_type }}</strong></li>
+          <li><span>키압 조절</span><strong>{{ featured.actuation }}</strong></li>
+          <li><span>배열</span><strong>{{ featured.layout }}</strong></li>
+          <li><span>연결</span><strong>{{ featured.connection }}</strong></li>
+          <li><span>호환</span><strong>{{ featured.os_support }}</strong></li>
+        </ul>
+        <div class="product__cta">
+          <a href="{% url 'product_detail' featured.slug %}" class="btn btn--primary">상세 페이지 보기</a>
+          <a href="#contact" class="btn btn--ghost">구매 문의</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 브랜드 스토리 -->
+  <section class="section section--story" id="story">
+    <div class="container story">
+      <span class="eyebrow">BRAND STORY</span>
+      <h2>키보드 하나 고르는 데 두 달이 걸렸습니다.</h2>
+      <p>자석축이 좋다는 말은 들었는데, 용어도 옵션도 너무 많고 어디서부터 봐야 할지 막막했습니다. <br /> 정보는 흩어져 있고, 하나같이 너무 깊었죠. 결국 두 달을 헤매고 나서야 제 손에 맞는 키보드를 만났습니다.</p>
+      <p>KeyPuda는 바로 그 두 달을 없애려고 시작했습니다. 처음 오신 분도 헤매지 않게, <br /> 좋은 키감을 쉽게 만나도록. 어려운 건 우리가 풀어둘 테니, 여러분은 마음에 드는 키감만 고르면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- 문의 (실제로 DB에 저장됨) -->
+  <section class="section section--alt" id="contact">
+    <div class="container contact">
+      <div class="section__head">
+        <span class="eyebrow">CONTACT</span>
+        <h2>궁금한 점이 있으신가요?</h2>
+        <p>어떤 모델이 맞을지부터 사용 중 궁금한 점까지, 편하게 남겨주세요. 빠르게 답해 드리겠습니다.</p>
+      </div>
+
+      {% if messages %}
+        {% for m in messages %}
+          <p class="form__note" style="display:block">{{ m }}</p>
+        {% endfor %}
+      {% endif %}
+
+      <form class="form" id="contactForm" method="post" action="{% url 'contact' %}">
+        {% csrf_token %}
+        <div class="form__row">
+          <label>이름 <input type="text" name="name" required placeholder="홍길동" /></label>
+          <label>연락처 <input type="text" name="phone" required placeholder="010-0000-0000" /></label>
+        </div>
+        <label>문의 내용 <textarea name="message" rows="4" required placeholder="어떤 용도로 쓰실 키보드를 찾으시나요?"></textarea></label>
+        <button type="submit" class="btn btn--primary btn--full">문의 보내기</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}

@@ -20,12 +20,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get("SECRET_KEY", 'django-insecure-_@!$*a!c#a_5h5of#i97lz!-eukc9#uyc&qg=7^-9^#jr!-8q3')
-
 # SECURITY WARNING: don't run with debug turned on in production!
 # 로컬은 기본 True, 실서버에서는 환경변수 DEBUG=False 로 끈다
 DEBUG = os.environ.get("DEBUG", "True") == "True"
+
+# SECURITY WARNING: keep the secret key used in production secret!
+# 실제 키는 코드에 남기지 않고 환경변수(SECRET_KEY)로만 주입한다. 운영 환경에서는 반드시 필요하다.
+SECRET_KEY = os.environ.get("SECRET_KEY")
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = "django-insecure-local-dev-only"
+    else:
+        raise RuntimeError("운영 환경에서는 SECRET_KEY 환경변수가 필요합니다.")
 
 # 실서버에서는 환경변수 ALLOWED_HOSTS 에 도메인을 넣는다 (콤마로 구분)
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")

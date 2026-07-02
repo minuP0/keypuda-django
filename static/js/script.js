@@ -5,6 +5,24 @@
    3) 문의 폼: Django 서버로 실제 제출 (픽셀 이벤트만 발생)
 ========================================================= */
 
+// ---------- 0. 문의 제출 후 복귀 ----------
+// 문의를 보내면 서버가 주소에 #contact 를 붙여 메인으로 돌려보낸다.
+// 이때 맨 위에서부터 폼까지 훑고 내려오는 애니메이션 없이, 곧바로 문의 폼으로 이동시킨다.
+if (window.location.hash === "#contact") {
+  const root = document.documentElement;
+  const saved = root.style.scrollBehavior;
+  root.style.scrollBehavior = "auto";
+  const jump = () => {
+    const target = document.getElementById("contact");
+    if (target) target.scrollIntoView();
+  };
+  jump();
+  window.addEventListener("load", () => {
+    jump();
+    root.style.scrollBehavior = saved;
+  });
+}
+
 // ---------- 1. 모바일 네비 ----------
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");

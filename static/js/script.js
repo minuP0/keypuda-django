@@ -1,13 +1,4 @@
-/* =========================================================
-   KeyPuda - script.js (Django 버전)
-   1) 모바일 네비 토글
-   2) 키보드 찾기 3단계 추천 + 추천 모델 상세 페이지로 연결
-   3) 문의 폼: Django 서버로 실제 제출 (픽셀 이벤트만 발생)
-========================================================= */
-
-// ---------- 0. 문의 제출 후 복귀 ----------
-// 문의를 보내면 서버가 주소에 #contact 를 붙여 메인으로 돌려보낸다.
-// 이때 맨 위에서부터 폼까지 훑고 내려오는 애니메이션 없이, 곧바로 문의 폼으로 이동시킨다.
+// 문의 보내고 #contact 로 돌아올 때 맨 위부터 주르륵 스크롤되는 게 거슬려서 바로 이동시킴
 if (window.location.hash === "#contact") {
   const root = document.documentElement;
   const saved = root.style.scrollBehavior;
@@ -23,7 +14,7 @@ if (window.location.hash === "#contact") {
   });
 }
 
-// ---------- 1. 모바일 네비 ----------
+// 모바일 메뉴
 const navToggle = document.getElementById("navToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -34,10 +25,9 @@ if (navToggle && navLinks) {
   );
 }
 
-// ---------- 2. 키보드 찾기 추천 ----------
+// 키보드 찾기: 세 개 고르면 맞는 모델 추천, 버튼은 그 모델 상세로 연결
 const answers = { use: null, noise: null, feel: null };
 
-// 추천 모델. slug 는 Django 상세 페이지 주소(/product/<slug>/)와 연결된다.
 const MODELS = {
   one: {
     name: "KeyPuda One",
@@ -67,7 +57,6 @@ function recommend() {
   document.getElementById("resultName").textContent = data.name;
   document.getElementById("resultDesc").textContent = data.desc;
 
-  // 추천된 모델의 상세 페이지로 버튼 링크를 바꿔준다.
   const link = document.getElementById("resultLink");
   if (link) link.href = "/product/" + data.slug + "/";
 
@@ -87,7 +76,7 @@ document.querySelectorAll("#finderTool .chip").forEach((chip) => {
   });
 });
 
-// ---------- 3. 문의 폼 ----------
+// 문의 폼 제출되면 픽셀 이벤트만 쏨 (제출 자체는 Django가 처리)
 const form = document.getElementById("contactForm");
 if (form) {
   form.addEventListener("submit", () => {

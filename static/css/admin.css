@@ -1,0 +1,182 @@
+/* =========================================================
+   KeyPuda 관리자 테마 - 차콜 + 앰버
+   기본 Django 관리자 위에 브랜드 색을 입힌다.
+   밝게/어둡게 토글과 상관없이 항상 브랜드 톤을 유지한다.
+========================================================= */
+
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+  --primary: #ee7d4d;
+  --secondary: #ee7d4d;
+  --accent: #f0a06d;
+  --primary-fg: #14110f;
+
+  --body-fg: #f2f0ec;
+  --body-bg: #121113;
+  --body-quiet-color: #bcb7b0;
+  --body-loud-color: #ffffff;
+
+  --header-color: #f2f0ec;
+  --header-branding-color: #ee7d4d;
+  --header-bg: #0b0a0b;
+  --header-link-color: #f2f0ec;
+
+  --breadcrumbs-fg: #bcb7b0;
+  --breadcrumbs-link-fg: #f2f0ec;
+  --breadcrumbs-bg: #1a1819;
+
+  --link-fg: #ee7d4d;
+  --link-hover-color: #f0a06d;
+  --link-selected-fg: #f0a06d;
+
+  --hairline-color: #2a2729;
+  --border-color: #322e30;
+
+  --error-fg: #e58267;
+
+  --message-success-bg: #17251a;
+  --message-warning-bg: #2a2417;
+  --message-error-bg: #2a1717;
+
+  --darkened-bg: #1a1819;
+  --selected-bg: #1a1819;
+  --selected-row: #241d18;
+
+  --button-fg: #14110f;
+  --button-bg: #ee7d4d;
+  --button-hover-bg: #f0a06d;
+  --default-button-bg: #d96a3c;
+  --default-button-hover-bg: #ee7d4d;
+  --close-button-bg: #3a3638;
+  --close-button-hover-bg: #4a4547;
+  --delete-button-bg: #b3402f;
+  --delete-button-hover-bg: #c74a37;
+
+  --object-tools-fg: #14110f;
+  --object-tools-bg: #ee7d4d;
+  --object-tools-hover-bg: #f0a06d;
+
+  --font-family-primary: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+/* 전체 배경과 글꼴 */
+html, body { background: var(--body-bg); }
+body { font-family: var(--font-family-primary); }
+
+/* 상단 헤더 */
+#header {
+  padding: 18px 40px;
+  border-bottom: 1px solid #322e30;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+#site-name { font-weight: 800; letter-spacing: -0.02em; }
+#site-name a:link, #site-name a:visited { color: #f2f0ec; }
+#site-name a::before {
+  content: "";
+  display: inline-block;
+  width: 8px; height: 22px;
+  margin-right: 12px;
+  vertical-align: -3px;
+  background: #ee7d4d;
+  border-radius: 3px;
+}
+#user-tools { font-size: 12px; color: #bcb7b0; }
+#user-tools a { border-bottom-color: #4a4547; }
+
+/* 브레드크럼 */
+div.breadcrumbs {
+  padding: 12px 40px;
+  border-bottom: 1px solid #322e30;
+  font-size: 13px;
+}
+
+/* 본문 여백 */
+#content { padding: 28px 40px; }
+#content h1 { font-weight: 800; letter-spacing: -0.02em; }
+
+/* 모듈 카드 */
+.module {
+  background: #1a1819;
+  border: 1px solid #322e30;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+.module h2, .module caption, .inline-group h2 {
+  background: #221f21;
+  color: #f2f0ec;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  padding: 14px 18px;
+  border-bottom: 1px solid #322e30;
+  border-left: 3px solid #ee7d4d;
+}
+
+/* 대시보드 표 */
+.dashboard #content-main .module table { width: 100%; }
+.dashboard .module th, .dashboard .module td {
+  padding: 13px 18px;
+  border-bottom: 1px solid #262325;
+}
+.dashboard .module tbody tr:last-child th,
+.dashboard .module tbody tr:last-child td { border-bottom: 0; }
+.dashboard .module tbody tr:hover th,
+.dashboard .module tbody tr:hover td { background: #221f21; }
+.dashboard .module th a:link, .dashboard .module th a:visited { color: #f2f0ec; font-weight: 600; }
+.dashboard .module th a:hover { color: #ee7d4d; }
+
+/* 최근 활동 */
+#recent-actions-module h2 { border-left-color: #ee7d4d; }
+.module ul.actionlist li { border-bottom: 1px solid #262325; padding: 8px 0; }
+
+/* 본문 링크 */
+#content a:link, #content a:visited { color: #ee7d4d; }
+#content a:hover { color: #f0a06d; }
+
+/* 버튼 */
+.button, input[type=submit], input[type=button],
+.submit-row input, a.button {
+  border-radius: 10px;
+  font-weight: 700;
+  padding: 10px 18px;
+}
+.object-tools a {
+  border-radius: 9px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* 입력 필드 */
+input[type=text], input[type=password], input[type=email], input[type=url],
+input[type=number], textarea, select, .vTextField {
+  background: #121113;
+  color: #f2f0ec;
+  border: 1px solid #322e30;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+input:focus, textarea:focus, select:focus { border-color: #ee7d4d !important; outline: 0; }
+
+/* 변경/추가 화면의 저장 바 */
+.submit-row {
+  border-radius: 12px;
+  border: 1px solid #322e30;
+  background: #1a1819;
+}
+fieldset .form-row { border-bottom: 1px solid #262325; }
+
+/* 로그인 화면 */
+body.login #container {
+  border: 1px solid #322e30;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  background: #1a1819;
+}
+body.login #header { padding: 22px; box-shadow: none; }
+body.login .submit-row { border: 0; background: transparent; padding-top: 4px; }
+body.login .submit-row input { width: 100%; }

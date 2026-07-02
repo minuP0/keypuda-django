@@ -1,6 +1,11 @@
 from django.contrib import admin
 from .models import Product, Inquiry
 
+# 관리자 상단 제목을 브랜드로 바꾼다.
+admin.site.site_header = "KeyPuda 관리자"
+admin.site.site_title = "KeyPuda Admin"
+admin.site.index_title = "스토어 관리"
+
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):

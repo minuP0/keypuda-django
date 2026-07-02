@@ -30,6 +30,18 @@ DEBUG = os.environ.get("DEBUG", "True") == "True"
 # 실서버에서는 환경변수 ALLOWED_HOSTS 에 도메인을 넣는다 (콤마로 구분)
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
+# https 실서버에서 폼(POST) 요청의 출처를 신뢰하도록 등록한다.
+# ALLOWED_HOSTS 를 기반으로 자동 생성한다 (앞에 점이 붙은 도메인은 하위 도메인 와일드카드로 처리).
+CSRF_TRUSTED_ORIGINS = []
+for _host in ALLOWED_HOSTS:
+    _host = _host.strip()
+    if not _host or _host in ("localhost", "127.0.0.1"):
+        continue
+    if _host.startswith("."):
+        CSRF_TRUSTED_ORIGINS.append("https://*" + _host)
+    else:
+        CSRF_TRUSTED_ORIGINS.append("https://" + _host)
+
 
 # Application definition
 

@@ -212,7 +212,7 @@ a { color: inherit; text-decoration: none; }
 }
 .form input:focus, .form textarea:focus { outline: none; border-color: var(--accent); }
 .form textarea { resize: vertical; }
-.form__note { margin-top: 14px; color: var(--accent); font-weight: 600; font-size: 15px; }
+.form__note { max-width: 620px; margin: 0 auto 18px; text-align: center; color: var(--accent); font-weight: 600; font-size: 15px; }
 
 /* ---------- 푸터 ---------- */
 .footer { background: var(--dark); color: #fff; padding: 48px 0; }
